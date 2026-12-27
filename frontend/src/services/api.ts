@@ -1,10 +1,13 @@
+
 import axios from 'axios'
 
-const API_BASE = import.meta.env.VITE_API_URL || ''
+const API_BASE = import.meta.env.PROD
+  ? 'https://krick-buzz-google-test.onrender.com'
+  : ''
 
 export const api = axios.create({
   baseURL: API_BASE,
-  timeout: 8000,
+  timeout: 60000,
   headers: { 'Content-Type': 'application/json' },
 })
 
@@ -18,9 +21,9 @@ api.interceptors.request.use((config) => {
 
 export function getWsUrl(matchId: string, since: number): string {
   const envWs = import.meta.env.VITE_WS_URL
-  if (envWs) {
-    return `${envWs.replace(/\/$/, '')}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`
-  }
-  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-  return `${proto}//${window.location.host}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`
+  const wsBase = import.meta.env.PROD
+    ? 'wss://krick-buzz-google-test.onrender.com'
+    : envWs || `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}`
+
+  return `${wsBase.replace(/\/$/, '')}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`
 }

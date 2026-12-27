@@ -16,21 +16,47 @@ settings = get_settings()
 def bootstrap_admin():
     if not settings.ADMIN_BOOTSTRAP_EMAIL or not settings.ADMIN_BOOTSTRAP_PASSWORD:
         return
+
     db = SessionLocal()
+
     try:
         email = settings.ADMIN_BOOTSTRAP_EMAIL.strip().lower()
+
         existing = db.query(User).filter(User.email == email).first()
-        if not existing:
+
+        if existing:
+            existing.name = settings.ADMIN_BOOTSTRAP_NAME
+            existing.password_hash = hash_password(
+                settings.ADMIN_BOOTSTRAP_PASSWORD
+            )
+            existing.role = "admin"
+
+            print("Admin account updated successfully.")
+
+        else:
             admin = User(
                 name=settings.ADMIN_BOOTSTRAP_NAME,
                 email=email,
-                password_hash=hash_password(settings.ADMIN_BOOTSTRAP_PASSWORD),
+                password_hash=hash_password(
+                    settings.ADMIN_BOOTSTRAP_PASSWORD
+                ),
                 role="admin",
             )
+
             db.add(admin)
-            db.commit()
+
+            print("Admin account created successfully.")
+
+        db.commit()
+
+    except Exception as e:
+        db.rollback()
+        print("Admin bootstrap failed:", e)
+        raise
+
     finally:
         db.close()
+
 
 
 @asynccontextmanager
