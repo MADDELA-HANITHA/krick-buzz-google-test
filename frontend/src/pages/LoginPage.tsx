@@ -91,10 +91,6 @@ export function LoginPage() {
             Sign up
           </Link>
         </p>
-        <p className="mt-3 rounded-lg bg-navy-950/70 p-2.5 text-center text-[11px] text-slate-400">
-          Admin Login: <span className="text-pitch-400">admin@krikbuzz.local</span> /{' '}
-          <span className="text-pitch-400">123456</span>
-        </p>
       </div>
     </div>
   )

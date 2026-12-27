@@ -693,9 +693,26 @@ export function DashboardPage() {
                   <span className="font-bold uppercase tracking-wider text-slate-400">
                     Recent balls • <strong className="text-pitch-400">OVER {match.overs}</strong>
                   </span>
-                  <span className="text-[10px] text-slate-400">Scroll ← → to see previous overs</span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => recentBallsRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}
+                      title="Scroll left to previous overs"
+                      className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-navy-900 text-slate-200 hover:border-pitch-500/50"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => recentBallsRef.current?.scrollBy({ left: 240, behavior: 'smooth' })}
+                      title="Scroll right to live ball"
+                      className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-navy-900 text-slate-200 hover:border-pitch-500/50"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
-                <div ref={recentBallsRef} className="flex gap-2 overflow-x-auto pb-1">
+                <div ref={recentBallsRef} className="flex w-full max-w-full gap-2 overflow-x-auto pb-1">
                   {balls.length === 0 && (
                     <span className="text-xs text-slate-500">Waiting for deliveries...</span>
                   )}
