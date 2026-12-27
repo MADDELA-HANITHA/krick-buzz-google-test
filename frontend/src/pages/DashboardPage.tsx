@@ -174,6 +174,7 @@ export function DashboardPage() {
   const [chatText, setChatText] = useState('')
   const [chatError, setChatError] = useState('')
   const chatEndRef = useRef<HTMLDivElement>(null)
+  const recentBallsRef = useRef<HTMLDivElement>(null)
 
   const [question, setQuestion] = useState('')
   const [aiHistory, setAiHistory] = useState<{ q: string; a: string }[]>([])
@@ -297,6 +298,12 @@ export function DashboardPage() {
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [chat.length])
+
+  useEffect(() => {
+    if (recentBallsRef.current) {
+      recentBallsRef.current.scrollLeft = recentBallsRef.current.scrollWidth
+    }
+  }, [balls.length, selectedMatchId])
 
   const changeTab = (t: MatchTab) => {
     setActiveTab(t)
@@ -688,7 +695,7 @@ export function DashboardPage() {
                   </span>
                   <span className="text-[10px] text-slate-400">Scroll ← → to see previous overs</span>
                 </div>
-                <div className="flex gap-2 overflow-x-auto pb-1">
+                <div ref={recentBallsRef} className="flex gap-2 overflow-x-auto pb-1">
                   {balls.length === 0 && (
                     <span className="text-xs text-slate-500">Waiting for deliveries...</span>
                   )}
